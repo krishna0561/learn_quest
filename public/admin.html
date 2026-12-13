@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Learn Quest Admin</title><link rel="stylesheet" href="/admin.css"></head><body>
+<main class="admin-shell">
+  <section id="adminLogin" class="admin-login card"><div class="logo">LQ</div><p class="eyebrow">PROTECTED AREA</p><h1>Admin Panel</h1><p>Enter the admin password to manage the Learn Quest question bank.</p><form id="adminLoginForm"><input id="adminPassword" type="password" placeholder="Admin password" required><p id="adminLoginError" class="error"></p><button class="primary">Open Admin Panel</button></form><a class="back" href="/">← Back to Learn Quest</a></section>
+  <section id="adminDashboard" class="hidden">
+    <header class="top"><div><p class="eyebrow">LEARN QUEST</p><h1>Question Manager</h1><p>Only the admin can add, edit or delete quiz questions.</p></div><div><a class="ghost" href="/">Open app</a><button id="adminLogout" class="ghost">Logout</button></div></header>
+    <div class="stats"><div class="card"><span>Questions</span><strong id="adminQuestionCount">0</strong></div><div class="card"><span>Users</span><strong id="adminUserCount">0</strong></div><div class="card"><span>Attempts</span><strong id="adminAttemptCount">0</strong></div></div>
+    <div class="layout">
+      <section class="card form-card"><div class="section-title"><div><h2 id="formTitle">Add question</h2><p>Create a new question in MongoDB.</p></div><button class="ghost" id="clearForm">Clear</button></div>
+        <form id="questionForm">
+          <input type="hidden" id="questionId">
+          <div class="grid2"><label>Subject<input id="qSubject" required placeholder="JavaScript"></label><label>Topic<input id="qTopic" required placeholder="Arrays"></label><label>Difficulty<select id="qDifficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label><label>Points<input id="qPoints" type="number" min="1" max="10" value="1"></label></div>
+          <label>Question<textarea id="qText" required rows="4" placeholder="Write the question..."></textarea></label>
+          <div class="options-grid"><label>Option A<input id="qA" required></label><label>Option B<input id="qB" required></label><label>Option C<input id="qC" required></label><label>Option D<input id="qD" required></label></div>
+          <div class="grid2"><label>Correct option<select id="qAnswer"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label><label>Explanation<input id="qExplanation" placeholder="Why is this answer correct?"></label></div>
+          <p id="questionFormError" class="error"></p><button class="primary" id="saveQuestion">Save question</button>
+        </form>
+      </section>
+      <section class="card table-card"><div class="section-title"><div><h2>Question bank</h2><p>Edit or delete existing questions.</p></div><button class="ghost" id="refreshQuestions">Refresh</button></div><div id="questionTable" class="question-list"></div></section>
+    </div>
+  </section>
+</main><script src="/admin.js"></script></body></html>

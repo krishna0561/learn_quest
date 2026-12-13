@@ -1,0 +1,17 @@
+{
+  "name": "learn-quest-upgraded",
+  "version": "2.0.0",
+  "description": "Learn Quest - learning and quiz app with user login, account management and protected admin question management",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "dev": "node --watch --env-file=.env server.js",
+    "seed": "node --env-file=.env seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "mongoose": "^8.18.2"
+  }
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn Quest</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">LQ</div><div><strong>Learn Quest</strong><span>Learn • Practice • Grow</span></div></div>
+      <nav>
+        <button class="nav-item active" data-page="dashboardPage">Dashboard</button>
+        <button class="nav-item" data-page="historyPage">History</button>
+        <button class="nav-item" data-page="accountPage">My Account</button>
+        <a class="admin-link" href="/admin">Admin Panel</a>
+      </nav>
+      <div class="sidebar-user"><span id="sideUserName">Guest</span><button id="logoutBtn" class="text-btn">Logout</button></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">LEARN QUEST</span><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions"><span class="user-badge" id="userBadge">Guest</span><button class="primary-btn" id="startQuizBtn">Start Quiz</button></div>
+      </header>
+
+      <section class="page active" id="dashboardPage">
+        <div class="hero card"><div><span class="eyebrow">YOUR LEARNING HUB</span><h2>Ready for your next quest?</h2><p>Choose a subject, set difficulty and challenge yourself.</p><button class="primary-btn" id="startQuizBtn2">Start a Quiz</button></div><div class="hero-icon">QZ</div></div>
+        <div class="stats-grid">
+          <div class="stat card"><span>Question bank</span><strong id="questionCount">0</strong></div>
+          <div class="stat card"><span>Your attempts</span><strong id="attemptCount">0</strong></div>
+          <div class="stat card"><span>Average score</span><strong id="averageScore">0%</strong></div>
+          <div class="stat card"><span>Best score</span><strong id="bestScore">0%</strong></div>
+        </div>
+        <div class="section-head"><div><h3>Subjects</h3><p>Start from a topic you want to improve.</p></div></div>
+        <div id="subjectCards" class="subject-grid"></div>
+        <div class="section-head"><div><h3>Recent attempts</h3></div><button class="ghost-btn" id="viewHistoryBtn">View all</button></div>
+        <div id="recentAttempts" class="attempt-list"></div>
+      </section>
+
+      <section class="page" id="historyPage">
+        <div class="section-head"><div><h2>Quiz History</h2><p>Your saved attempts and scores.</p></div></div>
+        <div class="filter-row"><select id="historySubjectFilter"><option value="All">All subjects</option></select></div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <section class="page" id="accountPage">
+        <div class="section-head"><div><h2>My Account</h2><p>Update your name or permanently delete your account.</p></div></div>
+        <div class="account-card card">
+          <label>Name<input id="accountName" maxlength="60" /></label>
+          <label>Username<input id="accountUsername" disabled /></label>
+          <button class="primary-btn" id="saveAccountBtn">Save changes</button>
+          <div class="danger-zone"><h3>Delete account</h3><p>This deletes your account and quiz history from the database.</p><button class="danger-btn" id="deleteAccountBtn">Delete my account</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="authModal">
+    <div class="modal-card small-modal">
+      <button class="modal-close" data-auth-close>×</button>
+      <div class="auth-tabs"><button class="tab active" data-auth-tab="login">Login</button><button class="tab" data-auth-tab="register">Create account</button></div>
+      <form id="loginForm" class="auth-form"><h2>Welcome back</h2><label>Username<input name="username" required autocomplete="username" /></label><label>Password<input name="password" type="password" required autocomplete="current-password" /></label><p id="loginError" class="form-error"></p><button class="primary-btn wide">Login</button></form>
+      <form id="registerForm" class="auth-form hidden"><h2>Create your account</h2><label>Name<input name="name" required maxlength="60" /></label><label>Username<input name="username" required minlength="3" maxlength="30" autocomplete="username" /></label><label>Password<input name="password" type="password" required minlength="6" autocomplete="new-password" /></label><p id="registerError" class="form-error"></p><button class="primary-btn wide">Create account</button></form>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="quizModal">
+    <div class="modal-card quiz-modal">
+      <button class="modal-close" data-close>×</button>
+      <section id="setupView">
+        <div class="modal-kicker">NEW QUEST</div><h2>Set up your quiz</h2><p>Choose a subject and challenge level.</p>
+        <label>Your name<input id="studentName" maxlength="60" /></label>
+        <div class="form-grid"><label>Subject<select id="subjectSelect"><option>All</option></select></label><label>Difficulty<select id="difficultySelect"><option>All</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label><label>Questions<select id="questionSelect"><option>5</option><option>10</option><option>15</option></select></label><label>Time<select id="durationSelect"><option value="5">5 min</option><option value="10">10 min</option><option value="20">20 min</option></select></label></div>
+        <p id="setupError" class="form-error"></p><button class="primary-btn wide" id="beginQuizBtn">Begin Quiz</button>
+      </section>
+      <section id="quizView" class="hidden">
+        <div class="quiz-top"><div><span id="quizMeta" class="modal-kicker"></span><strong id="quizCounter"></strong></div><div id="timer" class="timer">00:00</div></div>
+        <div class="progress-track"><div id="quizProgress" class="progress-fill"></div></div>
+        <div class="badge-row"><span id="topicBadge" class="pill"></span><span id="difficultyBadge" class="pill"></span><span id="pointsBadge" class="pill"></span></div>
+        <h2 id="quizQuestion" class="quiz-question"></h2>
+        <div id="quizOptions" class="quiz-options"></div>
+        <div class="quiz-actions"><button class="ghost-btn" id="prevBtn">← Previous</button><button class="primary-btn" id="nextBtn">Next question →</button></div>
+      </section>
+      <section id="resultView" class="hidden">
+        <div class="result-hero"><div><span class="modal-kicker">QUEST COMPLETE</span><h2 id="resultHeading">Good work!</h2><p id="resultSummary"></p></div><div class="result-percent" id="resultPercent">0%</div></div>
+        <div class="result-grid"><div><span>Correct</span><strong id="resultCorrect">0</strong></div><div><span>Incorrect</span><strong id="resultIncorrect">0</strong></div><div><span>Skipped</span><strong id="resultUnanswered">0</strong></div><div><span>Points</span><strong id="resultPoints">0/0</strong></div></div>
+        <p id="resultTime" class="muted"></p><div id="reviewList" class="review-list"></div><button class="primary-btn wide" data-close>Close result</button>
+      </section>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
